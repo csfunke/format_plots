@@ -66,6 +66,15 @@ def colorpalette():
     colors["bronze20"] = "#E8E1D0"
     colors["bronze10"] = "#F4F0E7"
 
+    # Yellow
+    colors["yellow120"] = "#8C7C00"
+    colors["yellow100"] = "#B39200"
+    colors["yellow80"] = "#D4B000"
+    colors["yellow60"] = "#E6C74D"
+    colors["yellow40"] = "#F0D877"
+    colors["yellow20"] = "#F9EBAD"
+    colors["yellow10"] = "#FFF7D6"
+
     # Red
     colors["red120"] = "#96272D"
     colors["red100"] = "#B7352D"
@@ -119,6 +128,7 @@ def beautify(
     labelsize=10,
     xticksize=10,
     tick_linewidth=1,
+    xtickangle = 0,
     yticksize=10,
     fontfamily="Calibri",
     legend_fontsize=10,
@@ -170,6 +180,7 @@ def beautify(
         direction="inout",
         length=6,
         labelfontfamily=fontfamily,
+        rotation = xtickangle
     )
     ax.tick_params(
         axis="y",
@@ -178,7 +189,7 @@ def beautify(
         width=tick_linewidth,
         direction="inout",
         length=6,
-        labelfontfamily=fontfamily,
+        labelfontfamily=fontfamily
     )
     # Axis Spines
     # Set properties for axis spines
@@ -242,6 +253,7 @@ def beautify_presentation(
     labelsize=15,
     xticksize=15,
     yticksize=15,
+    xtickangle = 0,
     legend_fontsize=15,
     tick_linewidth=1,
     fontfamily="Calibri",
@@ -294,6 +306,7 @@ def beautify_presentation(
         labelsize=labelsize,
         xticksize=xticksize,
         yticksize=yticksize,
+        xtickangle=xtickangle,
         legend_fontsize=legend_fontsize,
         tick_linewidth=tick_linewidth,
         fontfamily=fontfamily,

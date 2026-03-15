@@ -12,7 +12,6 @@ from matplotlib import category as mcat
 import matplotlib.ticker as ticker
 from matplotlib.axes import Axes
 
-
 def colorpalette():
     """
     Creates a dictionary of colors for use in plotting.
@@ -180,7 +179,6 @@ def beautify(
         direction="inout",
         length=6,
         labelfontfamily=fontfamily,
-        rotation = xtickangle
     )
     ax.tick_params(
         axis="y",
@@ -191,6 +189,13 @@ def beautify(
         length=6,
         labelfontfamily=fontfamily
     )
+    # Rotate the x-tick labels and set alignment
+    if xtickangle != 0:
+        labels = ax.get_xticklabels()
+        for label in labels:
+            label.set_rotation(xtickangle)  # Rotate labels
+            label.set_horizontalalignment('right')  # Align to the right, adjust as needed
+
     # Axis Spines
     # Set properties for axis spines
     for spine in ax.spines.values():

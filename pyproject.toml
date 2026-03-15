@@ -1,0 +1,20 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "format_plots"
+authors = [
+  {name = "Christoph Funke"},
+  ]
+# do not change version manually! Done by bump2version
+version = "0.0.0"
+requires-python= ">=3.11"
+description="Code for formatting and styling plots"
+readme = "README.md"
+
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "pandas<3.0.0"
+]

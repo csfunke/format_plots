@@ -231,8 +231,17 @@ def beautify(
             alpha=0.7,
         )
 
-    # Scientific notation for axis labels
-    if not isinstance(ax.xaxis.converter, mcat.StrCategoryConverter):
+    # Scientific notation for axis labels.
+    # Keep manually assigned x-tick labels untouched.
+    x_major_formatter = ax.xaxis.get_major_formatter()
+    x_major_locator = ax.xaxis.get_major_locator()
+    has_manual_x_ticks = isinstance(x_major_formatter, ticker.FixedFormatter) or isinstance(
+        x_major_locator, ticker.FixedLocator
+    )
+    if (
+        not isinstance(ax.xaxis.converter, mcat.StrCategoryConverter)
+        and not has_manual_x_ticks
+    ):
         ax.xaxis.set_major_formatter(ticker.ScalarFormatter())
 
     if not isinstance(ax.xaxis.converter, mcat.StrCategoryConverter):
@@ -241,7 +250,13 @@ def beautify(
     # Optionally apply log scale
     if xlog_scale:
         ax.set_xscale("log")
-        ax.xaxis.set_major_formatter(ticker.ScalarFormatter())
+        x_major_formatter = ax.xaxis.get_major_formatter()
+        x_major_locator = ax.xaxis.get_major_locator()
+        has_manual_x_ticks = isinstance(
+            x_major_formatter, ticker.FixedFormatter
+        ) or isinstance(x_major_locator, ticker.FixedLocator)
+        if not has_manual_x_ticks:
+            ax.xaxis.set_major_formatter(ticker.ScalarFormatter())
 
     if ylog_scale:
         ax.set_yscale("log")

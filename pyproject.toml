@@ -16,5 +16,5 @@ readme = "README.md"
 dependencies = [
     "matplotlib",
     "numpy",
-    "pandas<3.0.0"
+    "pandas>3.0.0"
 ]

@@ -166,6 +166,8 @@ def beautify(
         matplotlib.axes.Axes: The modified axes object.
     """
 
+    c = colorpalette()
+
     # Set properties for x and y axis labels
     set_label_properties(ax.xaxis.label, labelsize, fontfamily, axis_color)
     set_label_properties(ax.yaxis.label, labelsize, fontfamily, axis_color)
@@ -217,8 +219,9 @@ def beautify(
             axis="x",
             linestyle=grid_style,
             linewidth=0.5,
-            color="gray",
+            color=c["gray60"],
             alpha=0.7,
+            zorder = 0
         )
     if ygrid:
         ax.grid(
@@ -227,9 +230,12 @@ def beautify(
             axis="y",
             linestyle=grid_style,
             linewidth=0.5,
-            color="gray",
+            color=c["gray60"],
             alpha=0.7,
+            zorder = 0
         )
+
+    ax.set_axisbelow(True)
 
     # Scientific notation for axis labels.
     # Keep manually assigned x-tick labels untouched.
